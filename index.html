@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXUS</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l11 6.3v13.4L16 29 5 22.7V9.3z' fill='%232b302b'/%3E%3Cpath d='M16 9.5l6 3.5-6 3.5-6-3.5z' fill='%23e3a23b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/present.css">
+  <link rel="stylesheet" href="css/show.css">
+</head>
+<body class="menu">
+  <div id="app">
+    <canvas id="world"></canvas>
+
+    <header class="topbar">
+      <div class="brand" id="brand">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l11 6.3v13.4L16 29 5 22.7V9.3z" fill="#2b302b" stroke="#e3a23b" stroke-width="1.4"/><path d="M16 9.5l6 3.5-6 3.5-6-3.5z" fill="#e3a23b"/><path d="M10 13v6.5l6 3.5V16.5z" fill="#b97f2a"/><path d="M22 13v6.5L16 23V16.5z" fill="#8a5e20"/></svg>
+        <div><b>NEXUS</b><span id="cityName"></span></div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="sim">
+        <div class="day" data-i18n-tip="day.tip" data-i18n-title="day"><span data-i18n="day"></span><b id="dayNum">1</b><div class="dayprog"><i id="dayProg"></i></div></div>
+        <button class="icon-btn" id="btnPlay"></button>
+        <button class="icon-btn text" id="btnSpeed" data-i18n-tip="btn.speed.tip" data-i18n-title="btn.speed">1×</button>
+        <button class="advance" id="btnAdvance" data-i18n-tip="btn.advance.tip" data-i18n-title="btn.advance"></button>
+        <span class="sep"></span>
+        <div id="langTop"></div>
+        <button class="icon-btn" id="btnPresent" data-i18n-tip="btn.present.tip" data-i18n-title="btn.present"></button>
+        <button class="icon-btn" id="btnHelp" data-i18n-tip="btn.help.tip" data-i18n-title="btn.help"></button>
+        <button class="icon-btn" id="btnSave" data-i18n-tip="btn.save.tip" data-i18n-title="btn.save"></button>
+        <button class="icon-btn" id="btnReset" data-i18n-tip="btn.leave.tip" data-i18n-title="btn.leave"></button>
+      </div>
+    </header>
+
+    <nav class="toolbar" id="toolbar"></nav>
+
+    <aside class="panel" id="panel">
+      <section class="inspector" id="inspector"></section>
+      <section class="overview" id="overview"></section>
+    </aside>
+
+    <div class="present" id="present">
+      <header class="pr-head" id="prHead"></header>
+      <aside class="pr-left" id="prLeft"></aside>
+      <aside class="pr-right" id="prRight"></aside>
+    </div>
+
+    <div class="sh-layer" id="show">
+      <div class="sh-title" id="shTitle"></div>
+      <div class="sh-chap" id="shChap"><em></em><b></b></div>
+      <div class="sh-call" id="shCall"></div>
+      <div class="sh-final" id="shFinal"></div>
+      <div class="sh-msg" id="shMsg"></div>
+      <div class="sh-notes hidden" id="shNotes"></div>
+    </div>
+
+    <div class="coach hidden" id="coach"></div>
+    <div class="daily hidden" id="daily"></div>
+    <div class="feed" id="feed"></div>
+    <div class="pop hidden" id="pop"></div>
+    <div class="tip hidden" id="tip"></div>
+    <div class="modal hidden" id="eventModal"></div>
+    <div class="modal hidden" id="confirm"></div>
+    <div class="intro hidden" id="intro"></div>
+  </div>
+
+  <script src="js/util.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/sim.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/show.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/coach.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

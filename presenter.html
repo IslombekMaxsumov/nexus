@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXUS · Presenter</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/presenter.css">
+</head>
+<body class="pv">
+  <header class="pv-top">
+    <div class="pv-brand"><b>NEXUS</b><span id="pvTitle"></span></div>
+    <div class="pv-conn" id="pvConn"><i></i><span></span></div>
+    <div class="pv-prog"><div><span id="pvTotalLabel"></span><b id="pvTotal"></b></div><i><i id="pvBar"></i></i></div>
+    <div class="pv-lang"><span id="pvLangLabel"></span><div class="langs" id="pvLangs"></div></div>
+  </header>
+  <main class="pv-main">
+    <aside class="pv-side">
+      <h4 id="pvChaptersLabel"></h4>
+      <ol class="pv-chapters" id="pvChapters"></ol>
+      <div class="pv-ctl">
+        <button class="btn" data-cmd="prev" id="pvPrev"></button>
+        <button class="btn primary" data-cmd="toggle" id="pvToggle"></button>
+        <button class="btn primary" data-cmd="next" id="pvNext"></button>
+        <button class="btn" data-cmd="replay" id="pvReplay"></button>
+        <button class="btn" data-cmd="restart" id="pvRestart"></button>
+      </div>
+      <h4 id="pvKeysLabel"></h4>
+      <dl class="pv-keys" id="pvKeys"></dl>
+    </aside>
+    <section class="pv-speech">
+      <div class="pv-head">
+        <div><em id="pvNum"></em><h1 id="pvChap"></h1></div>
+        <div class="pv-timer"><span id="pvTimeLabel"></span><b id="pvTime"></b></div>
+      </div>
+      <div class="pv-now" id="pvNow"><span id="pvNowLabel"></span><b id="pvNowText"></b></div>
+      <div class="pv-tabs"><button data-mode="full" id="pvFull"></button><button data-mode="short" id="pvShort"></button></div>
+      <div class="pv-text" id="pvText"></div>
+    </section>
+    <aside class="pv-info">
+      <h4 id="pvSimLabel"></h4>
+      <div class="pv-sim" id="pvSim"></div>
+      <h4 id="pvScreenLabel"></h4><p id="pvScreen"></p>
+      <h4 id="pvAutoLabel"></h4><p id="pvAuto"></p>
+      <h4 id="pvAdvLabel"></h4><p id="pvAdv" class="pv-adv"></p>
+    </aside>
+  </main>
+  <script src="js/util.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/presenter.js"></script>
+</body>
+</html>
