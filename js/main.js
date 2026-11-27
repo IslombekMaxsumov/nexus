@@ -243,6 +243,7 @@ const Game = {
 
   select(id) {
     this.selected = id;
+    if (id) UI.setPanelOpen(true);
     this.refresh();
   },
 
@@ -344,11 +345,34 @@ const Game = {
     this.save(false);
   },
 
+  pinchState() {
+    const [a, b] = [...this.touches.values()];
+    return { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  },
+
   bindInput(canvas) {
+    this.touches = new Map();
+    this.pinch = null;
+    const endTouch = (e) => {
+      if (!this.touches.delete(e.pointerId) || !this.pinch) return false;
+      if (this.touches.size < 2) this.pinch = null;
+      this.pointer = null;
+      return true;
+    };
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
     canvas.addEventListener('pointerdown', (e) => {
       if (this.inMenu) return;
       if (Show.active || (this.presenting && e.button === 0)) return;
+      if (e.pointerType === 'touch') {
+        this.touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (this.touches.size >= 2) {
+          this.pointer = null;
+          this.preview = null;
+          UI.tip(0, 0, null);
+          if (this.touches.size === 2) this.pinch = this.pinchState();
+          return;
+        }
+      }
       canvas.setPointerCapture(e.pointerId);
       this.lastMouse = { x: e.clientX, y: e.clientY };
       this.hover = this.gridAt(e);
@@ -360,6 +384,16 @@ const Game = {
       }
     });
     canvas.addEventListener('pointermove', (e) => {
+      if (this.touches.has(e.pointerId)) {
+        this.touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (this.pinch && this.touches.size === 2) {
+          const next = this.pinchState();
+          if (this.pinch.d > 0) Render.zoomAt(next.d / this.pinch.d, next.x, next.y);
+          Render.pan(next.x - this.pinch.x, next.y - this.pinch.y);
+          this.pinch = next;
+          return;
+        }
+      }
       this.lastMouse = { x: e.clientX, y: e.clientY };
       const p = this.pointer;
       if (p) {
@@ -380,7 +414,12 @@ const Game = {
         if (this.tool === 'select' && !(p && p.panning)) this.hoverTip(g);
       }
     });
+    canvas.addEventListener('pointercancel', (e) => {
+      endTouch(e);
+      if (this.pointer && this.pointer.id === e.pointerId) this.pointer = null;
+    });
     canvas.addEventListener('pointerup', (e) => {
+      if (endTouch(e)) return;
       const p = this.pointer;
       this.pointer = null;
       if (!p || this.inMenu) return;

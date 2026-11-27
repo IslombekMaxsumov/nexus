@@ -155,7 +155,10 @@ const Coach = (() => {
     if (target && scrollPhase !== phase) {
       scrollPhase = phase;
       const first = document.querySelector(target);
-      if (first && first.closest('#panel')) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      if (first && first.closest('#panel')) {
+        UI.setPanelOpen(true);
+        first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      } else if (first && first.closest('#toolbar')) first.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
     }
     const demo = s.mode === 'demo';
     el.innerHTML = `

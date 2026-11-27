@@ -19,6 +19,7 @@ const UI = (() => {
     $('btnPresent').addEventListener('click', () => game.setPresenting(true));
     $('btnReset').addEventListener('click', () => confirmBox('cf.leave', () => game.toTitle()));
     $('panel').addEventListener('click', onPanelClick);
+    $('panelHandle').addEventListener('click', () => setPanelOpen($('panel').classList.contains('collapsed')));
     $('daily').addEventListener('click', (e) => { if (e.target.closest('[data-act="close-daily"]')) hideDaily(); });
     $('present').addEventListener('click', onPresentClick);
     document.addEventListener('click', (e) => { const b = e.target.closest('[data-lang]'); if (b) game.setLang(b.dataset.lang); });
@@ -56,8 +57,12 @@ const UI = (() => {
   function bindPopovers() {
     const pop = $('pop');
     let current = null;
+    let touch = false;
+    document.addEventListener('pointerdown', (e) => { touch = e.pointerType === 'touch'; }, true);
+    document.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') touch = false; }, true);
     document.addEventListener('mouseover', (e) => {
-      const el = e.target.closest('[data-tip]');
+      let el = e.target.closest('[data-tip]');
+      if (touch && el && el.closest('button')) el = null;
       if (el === current) return;
       current = el;
       if (!el) { pop.classList.add('hidden'); return; }
@@ -509,6 +514,11 @@ const UI = (() => {
     el.querySelectorAll('[data-start]').forEach((b) => b.addEventListener('click', () => game.begin(b.dataset.start)));
   }
 
+  function setPanelOpen(open) {
+    $('panel').classList.toggle('collapsed', !open);
+    $('panelHandle').setAttribute('aria-expanded', String(open));
+  }
+
   function introOpen() { return !$('intro').classList.contains('hidden'); }
 
   function hideIntro() {
@@ -538,5 +548,5 @@ const UI = (() => {
 
   const LOGO = '<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l11 6.3v13.4L16 29 5 22.7V9.3z" fill="#2b302b" stroke="#e3a23b" stroke-width="1.4"/><path d="M16 9.5l6 3.5-6 3.5-6-3.5z" fill="#e3a23b"/><path d="M10 13v6.5l6 3.5V16.5z" fill="#b97f2a"/><path d="M22 13v6.5L16 23V16.5z" fill="#8a5e20"/></svg>';
 
-  return { init, build, refresh, notify, showEvent, hideEvent, showIntro, introOpen, hideIntro, tip, dayProgress, updateSim, confirmBox, dailyReport, dailyOpen, hideDaily, showSummary, entryText, LOGO };
+  return { init, build, refresh, notify, showEvent, hideEvent, showIntro, introOpen, hideIntro, tip, dayProgress, updateSim, confirmBox, dailyReport, dailyOpen, hideDaily, showSummary, entryText, setPanelOpen, LOGO };
 })();

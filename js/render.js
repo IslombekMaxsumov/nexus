@@ -26,12 +26,23 @@ const Render = (() => {
     canvas.style.height = H + 'px';
   }
 
-  function fit(left = 64, right = 316, top = 56, boost = 1.12) {
-    const availW = W - left - right, availH = H - top;
+  function layoutInsets() {
+    const css = getComputedStyle(document.documentElement);
+    const px = (name, fallback) => parseFloat(css.getPropertyValue(name)) || fallback;
+    const top = px('--top', 56);
+    if (window.matchMedia('(max-width: 720px)').matches) {
+      return [0, 0, top + px('--tools', 60), (H * px('--sheet', 38)) / 100];
+    }
+    return [64, px('--panel', 312) + 4, top, 0];
+  }
+
+  function fit(left, right, top, boost = 1.12, bottom = 0) {
+    if (left === undefined) [left, right, top, bottom] = layoutInsets();
+    const availW = W - left - right, availH = H - top - bottom;
     const z = U.clamp(Math.min(availW / (N * HW * 2 + 40), availH / (N * HH * 2 + SIDE + 60)) * boost, 0.45, 1.6);
     cam.z = cam.tz = z;
     cam.x = -((left - right) / 2) / z;
-    cam.y = N * HH + SIDE / 2 - (top / 2) / z;
+    cam.y = N * HH + SIDE / 2 - ((top - bottom) / 2) / z;
   }
 
   function fitTo(left, right, top, boost) {
